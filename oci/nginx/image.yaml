@@ -1,14 +1,14 @@
 version: 2
 upload:
   - source: canonical/nginx-rock
-    commit: 3197a1e8c045edc8c93d49a13246549292d045ed
-    directory: '1.28'
+    commit: 98031f696cefaae7a334ee675c8714474073b9e8
+    directory: '1.30'
     release:
       1-26.04:
-        end-of-life: '2026-09-09T00:00:00Z'
+        end-of-life: '2027-03-01T00:00:00Z'
         risks:
-          - edge
-      1.28-26.04:
-        end-of-life: '2026-09-09T00:00:00Z'
+          - stable
+      1.30-26.04:
+        end-of-life: '2027-03-01T00:00:00Z'
         risks:
-          - edge
+          - stable
