@@ -12,9 +12,9 @@
         }
     },
     "8.4-26.04": {
-        "end-of-life": "2031-11-17T00:00:00Z",
+        "end-of-life": "2031-11-30T00:00:00Z",
         "edge": {
-            "target": "198"
+            "target": "200"
         },
         "beta": {
             "target": "8.4-26.04_candidate"
