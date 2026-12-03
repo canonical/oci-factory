@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/dotnet-deps-rock
-    commit: e3b986c812d4641d32d03a481f712cabdd3d52db
+    commit: fdee8b9d03e293d996161c5cc3420f42e361a01d
     directory: .
     release:
       10.0-26.10:
