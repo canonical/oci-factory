@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/memcached-rock
-    commit: 5a8285de5450ee8c59bd66525b3a1a9ab4675d27
+    commit: 09d7899b1a7e97dcd0308053c7a66349138c4c7c
     directory: .
     release:
       1.6-26.10:
