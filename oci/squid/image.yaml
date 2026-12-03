@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/squid-rock
-    commit: 62eaad85f9b691eb35f1ad11c84d678c9c7042b7
+    commit: 2601ebd2494057cf2c682eb60fb75e3448fd9682
     directory: .
     release:
       7.7-26.10:
