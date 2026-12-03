@@ -32,8 +32,8 @@ docker:
     # (Optional) Allow remote users to log in
     # See https://www.postgresql.org/docs/current/auth-pg-hba-conf.html for more information
     # Consider restricting to specific IP addresses instead of allowing all IP addresses
-    docker exec mypostgres sh -c 'echo "host all all all scram-sha-256" >> "$PGDATA/pg_hba.conf"'
-    docker restart mypostgres
+    docker exec postgres-container sh -c 'echo "host all all all scram-sha-256" >> "$PGDATA/pg_hba.conf"'
+    docker restart postgres-container
     ```
 
 config:
