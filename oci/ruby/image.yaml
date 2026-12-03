@@ -45,7 +45,7 @@ upload:
       - CVE-2026-78669  # golang.org/x/net in pebble, waiting on an upstream pebble release.
 
   - source: canonical/ruby-rock
-    commit: 2d7b7ed44f7f15d338249937e7697a6d460e272b
+    commit: bd9776a8431b10a122837047edb4455ef3cc9f43
     directory: .
     release:
       3.3-26.10:
