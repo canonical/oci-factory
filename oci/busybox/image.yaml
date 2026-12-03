@@ -10,7 +10,7 @@ upload:
         risks:
           - stable
   - source: canonical/busybox-rock
-    commit: c04f22748d4cecf9c02fa2870b500a8d8e25481a
+    commit: 57e41d98c2bc8e367818924146fea695a135d75c
     directory: .
     release:
       1.38-26.10:
