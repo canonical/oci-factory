@@ -1,14 +1,14 @@
 version: 2
 upload:
   - source: canonical/pyroscope-rock
-    commit: 072875ef28665d49e8577a7e130d801183f647bc
-    directory: '2.4'
+    commit: 1f4e8853175fa7d08d41afdb2bb067a81a60718e
+    directory: '2.5'
     release:
       2-26.04:
-        end-of-life: '2027-03-01T00:00:00Z'
+        end-of-life: '2027-03-04T00:00:00Z'
         risks:
           - edge
-      2.4-26.04:
-        end-of-life: '2027-03-01T00:00:00Z'
+      2.5-26.04:
+        end-of-life: '2027-03-04T00:00:00Z'
         risks:
           - edge
