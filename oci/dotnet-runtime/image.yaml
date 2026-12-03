@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/dotnet-runtime-rock
-    commit: fbe41d4645c3c2fb478d0ece1143a46a8b31bd96
+    commit: 11941b2c75d7c4ce5c96e8c69fc164df68133486
     directory: .
     release:
       10.0-26.10:
