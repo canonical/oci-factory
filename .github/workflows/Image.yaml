@@ -129,13 +129,18 @@ jobs:
 
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - run: pip install -r src/image/requirements.txt
 
       - name: Validate and prepare builds matrix
         id: prepare-matrix
         env:
+          # Fork PRs have no cloner secret; their workflow token can read public metadata.
+          GH_TOKEN: ${{ secrets.ROCKS_REPO_CLONER_TOKEN || github.token }}
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: "!gh auth git-credential"
           DATA_DIR: "revision-data"
           STEPS_VALIDATE_IMAGE_OUTPUTS_IMG_PATH: ${{ steps.validate-image.outputs.img-path }}
         run: |
@@ -166,6 +171,7 @@ jobs:
         with:
           repository: ${{ matrix.source }}
           ref: ${{ matrix.commit }}
+          token: ${{ (matrix.source-visibility == 'internal' || matrix.source-visibility == 'private') && secrets.ROCKS_REPO_CLONER_TOKEN || '' }}
           submodules: "recursive"
           path: ${{ env.ROCK_REPO_DIR }}
 
@@ -201,7 +207,7 @@ jobs:
       lpci-fallback: true
       pro-services: ${{ matrix.pro-services }}
     secrets:
-      source-github-token: ${{ secrets.ROCKSBOT_TOKEN }}
+      source-github-token: ${{ (matrix.source-visibility == 'internal' || matrix.source-visibility == 'private') && secrets.ROCKS_REPO_CLONER_TOKEN || '' }}
       pro-token: ${{ matrix.pro-services != '' && secrets.ROCKS_PRO_TOKEN || '' }}
       pro-artifact-passphrase: ${{ matrix.pro-services != '' && secrets.ROCKS_PRO_ARTIFACT_PASSPHRASE || '' }}
 
@@ -250,7 +256,7 @@ jobs:
 
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - run: |
           ./src/uploads/requirements.sh
@@ -287,6 +293,10 @@ jobs:
 
           echo "revision-data-cache-key=${{ github.run_id }}-${DATA_DIR}-$(date +%s)" >> "$GITHUB_OUTPUT"
         env:
+          GH_TOKEN: ${{ secrets.ROCKS_REPO_CLONER_TOKEN || github.token }}
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: "!gh auth git-credential"
           NEEDS_PREPARE_BUILD_OUTPUTS_OCI_IMG_PATH: ${{ needs.prepare-build.outputs.oci-img-path }}
           STEPS_GET_NEXT_REVISION_OUTPUTS_REVISION: ${{ steps.get-next-revision.outputs.revision }}
 
@@ -408,11 +418,11 @@ jobs:
 
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
         with:
-          go-version: '1.24'
+          go-version: '1.25'
     
       - name: Setup SSBOM
         run: |
-          go install github.com/canonical/ssbom/cmd/ssbom@latest
+          go install github.com/canonical/ssbom/cmd/ssbom@v0.0.0-20261023072327-8d9a0b449f10
 
       - name: Setup umoci
         uses: ./.github/actions/install-umoci
@@ -592,7 +602,7 @@ jobs:
     steps:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -741,7 +751,7 @@ jobs:
 
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
-          python-version: "3.x"
+          python-version: "3.14"
   
       - run: pip install -r src/notifications/requirements.txt
 

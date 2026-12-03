@@ -24,12 +24,14 @@
         - [Example: *image.yaml*](#example-imageyaml)
         - [Ubuntu Pro images](#ubuntu-pro-images)
       - [Documentation trigger file](#documentation-trigger-file)
+        - [Previewing documentation without publishing](#previewing-documentation-without-publishing)
         - [Example: *documentation.yaml*](#example-documentationyaml)
     - [Other files](#other-files)
       - [Contacts](#contacts)
         - [Example: *contacts.yaml*](#example-contactsyaml)
       - [Vulnerability Filtering](#vulnerability-filtering)
-        - [Example: *.trivyignore*](#example-trivyignore)
+        - [Example: *ignored-vulnerabilities*](#example-ignored-vulnerabilities)
+        - [Legacy *.trivyignore* files](#legacy-trivyignore-files)
   - [📦 Reusable workflows](#-reusable-workflows)
     - [Build-Rock Workflow](#build-rock-workflow)
     - [Test-Rock Workflow](#test-rock-workflow)
@@ -312,9 +314,88 @@ for the "ubuntu" namespace, as is as follows:
 | microk8s.deploy | True | Dict[str, str] | Link to the YAML manifest and additional access message. |
 | microk8s.deploy.link | True | str | Link to the raw manifest file. |
 | microk8s.deploy.access | True | str | Post-deployment access message. |
-| override_tracks | False | Dict[Dict[str, str]] | Override the EOL dates of the tracks from non-OCI-Factory releases or the track names inconsistent with the build-base. |
-| override_tracks.\<track\> | True | Dict[str, str] | Track to be overridden. |
+| override_tracks | False | Dict[str, Dict] | Override the EOL dates of the tracks from non-OCI-Factory releases or the track names inconsistent with the build-base. |
+| override_tracks.\<track\> | True | Dict | Track to be overridden. |
 | override_tracks.\<track\>.end_of_life | True | str | Date (ISO8601) after which the support for this track ends. |
+| override_tracks.\<track\>.legacy | False | bool | Schema v2 only. Set `true` for a legacy Dockerfile track or `false` for a rock. An explicit flag enables separate command-example selection. |
+
+For a repository containing both rocks and legacy Dockerfile images, mark every
+legacy track in `override-tracks`, alongside its required EOL date:
+
+```yaml
+override-tracks:
+  "8.0-22.04":
+    end-of-life: "2027-04-01"
+    legacy: true
+  "8.0.2-24.04":
+    end-of-life: "2029-04-01"
+    legacy: true
+```
+
+Every override requires a valid `end-of-life` date, including entries added to
+identify legacy tracks. OCI Factory validates this metadata and passes it through
+as `override_tracks` (using the normalized field name `end_of_life`), leaving
+release records unchanged. The template matches each release's exact
+`<track>-<base>`, using its existing representative channel tag. Risk and revision suffixes are not part of
+the override key, and no version comparison is performed.
+
+Setting `legacy` explicitly on any track enables separate command-example
+selection. Tracks marked `legacy: true` are legacy images; tracks with `false`,
+an omitted flag, or no override are treated as rocks. Mark every legacy track.
+An explicit `legacy: false` can enable selection for a repository with no legacy
+tracks. When no override sets `legacy`, existing rendering is preserved.
+
+**Classification assumes every legacy track is marked `legacy: true`.** Once
+separate selection is enabled, an unmarked legacy track with an eligible supported
+release is treated as a rock and may be selected for Pebble commands that it cannot
+run. If all correctly marked legacy tracks are EOL, legacy sections are hidden
+even when an unmarked supported legacy track exists. Neither OCI Factory nor the
+template detect missing legacy flags; maintainers must keep them complete.
+
+The templates select published releases with known support dates that are not
+marked as deprecated. They retain the existing risk/base preference and do not
+require the latest application version. Missing or EOL tracks cannot supply an
+example tag. Rock documentation is always shown, using `<rock-tag>` as a placeholder
+when no eligible tag is available. Legacy sections require `docker.legacy` and,
+when selection is enabled, an eligible non-EOL legacy release. OCI Factory still
+determines deprecation from release records and override dates; `docker.legacy`
+supplies legacy run instructions.
+
+The introduction and release tables remain unchanged. Deploy the corresponding
+registry templates before enabling legacy flags in image triggers. This field is
+available only in schema v2; v1 behavior is unchanged.
+
+##### Previewing documentation without publishing
+
+The generator's existing `--dry-run` mode uses built-in mock releases and adds
+synthetic releases for tracks marked `legacy: true` in `override-tracks` (unless
+already represented in the mocks). Their required EOL dates determine support and
+deprecation, so the preview can show separate rock and legacy examples or omit
+legacy examples when all legacy tracks have expired. Unmarked overrides do not
+add synthetic releases. The shared mocks are not modified between runs.
+These additional releases are simulations, not evidence that tags exist in a
+registry; live generation continues to use only published releases.
+
+For a local preview, with the Python requirements in `src/image/requirements.txt`
+and `src/docs/requirements.txt`, plus `git`, `make`, `jq` and `yq` installed:
+
+```bash
+export GITHUB_OUTPUT=$(mktemp)
+python3 -m src.docs.generate_oci_doc_yaml \
+  --oci-image-path oci/mock-rock \
+  --doc-data-dir preview --dry-run
+DRY_RUN=true ./src/docs/publish_docs.sh mock-rock mock-rock_doc_data.yaml preview
+```
+
+The publisher downloads the templates and RenderDown, and installs their Python
+requirements, so run this in a virtual environment and a directory without existing
+`templates` or `RenderDown` checkouts. It writes `doc-preview.md`,
+`ecr-about-preview.md`, `ecr-usage-preview.md`, `dockerhub-docs.json`, and
+`ecr-docs.json` alongside the generated YAML. Both dry-run and live publishing use
+the same renderer and JSON encoding. Generated data requests `raw_markdown: true`
+so the templates leave JSON escaping to the publisher; deploy this template support
+before the publisher update. Dry-run stops before registry login or writes.
+The publisher rejects generated dry-run data unless `DRY_RUN=true`.
 
 ##### Example: *documentation.yaml*
 
@@ -405,11 +486,12 @@ and their enabled service combinations separately from public releases.
 - `contacts.yaml`: this file is required for each OCI image. Although it won't
 trigger new builds/releases when updated by the Maintainer, it is used by the
 OCI Factory's CI to notify the Maintainer when an event of interest occurs.
-- `.trivyignore`: the vulnerability tests **should not be bypassed**!
-*However*, certain OCI images might have unfixed CVEs and/or vulnerabilities
-that come directly from the source upstream software that is being packaged. In
-these cases, it is acceptable to ignore specific CVEs, provided that the risks
-are acknowledged and proper justifications are provided.
+- `.trivyignore`: this legacy vulnerability-filtering file is deprecated and
+must not be added for new filtering rules. Existing files remain temporarily
+supported because released image revisions may still depend on them. Use
+`upload[*].ignored-vulnerabilities` for new filtering rules. When migrating an
+affected build, copy every still-applicable rule because that build no longer
+uses `.trivyignore` once `ignored-vulnerabilities` is present.
 
 #### Contacts
 
@@ -438,19 +520,43 @@ maintainers:
 
 #### Vulnerability Filtering
 
-The `.trivyignore` file follows [Trivy's upstream
-syntax](<https://aquasecurity.github.io/trivy/v0.19.2/vulnerability/examples/filter/#by-vulnerability-ids>).
+Vulnerability tests **should not be bypassed**. Certain images may nevertheless
+contain unfixed findings inherited from upstream software. Add new or modified
+filtering rules to `upload[*].ignored-vulnerabilities` in a `version: 2` image
+trigger only when the risk is acknowledged and justified.
 
-##### Example: *.trivyignore*
+Each new or modified vulnerability entry must identify the affected
+package/source and ecosystem; entries for other Trivy finding types must instead
+identify the affected file/component and rule category. Every entry must state
+the maintainer's risk disposition with an image-specific reason the finding may
+be ignored. For deb packages, link the Ubuntu Security tracker at
+`https://ubuntu.com/security/<CVE-ID>`. CVEs in language packages are not
+currently tracked internally; state the upstream fix status and link an
+upstream advisory when one is available.
 
-```text
-# <justifications>
-CVE-2024-0000
+##### Example: *ignored-vulnerabilities*
 
-# Trivy-specific rules
-# <justification>
-private-key
+```yaml
+version: 2
+upload:
+  - source: canonical/foo-rock
+    commit: "<full-commit-sha>"
+    directory: .
+    ignored-vulnerabilities:
+      - CVE-XXXX-XXXXX  # libfoo (deb): temporarily accepted pending an Ubuntu fix | Ubuntu tracker: https://ubuntu.com/security/CVE-XXXX-XXXXX
+      - CVE-YYYY-YYYYY  # google.golang.org/grpc (Go): temporarily accepted; no fixed upstream release is available
 ```
+
+##### Legacy *.trivyignore* files
+
+Existing `.trivyignore` files follow [Trivy's upstream
+syntax](<https://trivy.dev/docs/latest/configuration/filtering/#by-finding-ids>)
+and remain supported temporarily for released revisions. Do not add new files
+or rules. When migrating an affected build to `ignored-vulnerabilities`, copy
+every still-applicable rule, not only the changed rules. Once
+`ignored-vulnerabilities` is present, that build no longer uses `.trivyignore`.
+The reusable workflow's `trivyignore-path` input remains available as a
+deprecated compatibility interface.
 
 ## 📦 Reusable workflows
 
@@ -534,6 +640,49 @@ needed.
 - Scanning for vulnerabilities using [Trivy](https://trivy.dev/)
 - Scanning for malware using [ClamAV](https://www.clamav.net/)
 
+Trivy scans the image once to JSON, including fixed and unfixed vulnerabilities
+at every severity. The `enrich-vulnerability-report` action converts that JSON
+to cosign-vuln and SARIF without rescanning, classifies KEVs, applies policy,
+and writes the Markdown summary. The final `.vulnerability-report.json`
+artifact keeps the cosign predicate envelope and replaces `scanner.result` with
+the enriched SARIF object. KEV classifications, normalized policy fields, native
+vulnerability details, CVE aliases, and modification dates are stored in SARIF
+`properties` bags. Daily scans and issue reporting consume this same artifact.
+
+The scan does not apply `.trivyignore`, so ignored CVEs remain available for analysis.
+The enrichment action applies the configured plain-text
+ignore file (including comments and `exp:YYYY-MM-DD` expiration dates) as SARIF
+suppressions for non-KEV findings. These findings keep their scanner details
+in the artifact but are excluded from the gate, summary, and issue notifications.
+KEVs always block, even when listed in the ignore file or suppressed by the scanner.
+YAML ignore files are not supported by this processor.
+
+The vulnerability test blocks when an unsuppressed finding is HIGH or CRITICAL, or is
+listed in KEV at any severity. Only those policy findings appear in the
+five-column GitHub summary and downstream issue content.
+
+The action accepts `vulnerability-report`, optional `output-report`, `image-name`,
+`trivyignore`, and `scanner` inputs. `scanner` defaults to `auto`: the producer is
+detected from the Trivy or OSV-Scanner JSON structure, or SARIF tool drivers. An
+explicit name must match the detected producer; it does not override the format.
+Outputs are `report-path`, `scanner`, `blocking-found`, `kev-found`, `kev-count`,
+and sorted JSON `kev-ids`. Artifacts are uploaded before the separate policy gate.
+
+The implementation is in `src/tests/vulnerability_report.py`: `enrich` converts
+and classifies a report, `findings` applies the shared reporting policy, and
+`markdown` renders the same table for summaries and issues. The complete native
+scan remains in run-level `ociFactory/scannerDetails`; normalized fields and KEV
+classifications live on each SARIF result.
+
+Supported inputs are native Trivy JSON, native OSV-Scanner JSON, Trivy SARIF, and
+SARIF from any scanner that supplies the normalized `ociFactory/vulnerability`
+properties contract (VulnerabilityID, Target, PkgName, Severity, optional CveIDs
+and LastModifiedDate). Native reports inside an existing cosign-vuln predicate
+are supported too; the predicate envelope is preserved. Native Trivy JSON becomes
+a cosign-vuln predicate containing SARIF; native OSV-Scanner JSON becomes standalone
+SARIF unless it was supplied inside a predicate. SARIF inputs stay SARIF.
+Unsupported native formats fail explicitly rather than silently omitting findings.
+
 **Samples:**
 - [Build and Test EICAR Rock](https://github.com/canonical/rocks-toolbox/blob/main/.github/workflows/oci-factory_build_and_test_eicar_rock.yaml) 
   - Build a Rock that includes the
@@ -556,8 +705,8 @@ needed.
 |`test-efficiency`| False | bool | Enable Dive image efficiency test. Enabled by default. |
 |`test-vulnerabilities`| False | bool | Enable Trivy vulnerability test. Enabled by default. |
 |`vulnerability-report-artifact-name`| False | str | Custom filename for Trivy vulnerability report. |
-|`trivyignore-path`| False | str | Optional path to `.trivyignore` file used in vulnerability scan. When specifying this input, the `ignored-vulnerabilities` must be left empty. |
-|`ignored-vulnerabilities`| False | JSON str | Space separated list of vulnerability IDs (CVE or GHSA) to ignore during vulnerability scanning. When specifying this input, the `trivyignore-path` must be left empty. |
+|`trivyignore-path`| False | str | **Deprecated** Optional path to `.trivyignore`. When specifying this input, `ignored-vulnerabilities` must be empty. |
+|`ignored-vulnerabilities`| False | str | Space-separated list of Trivy finding IDs to ignore during vulnerability scanning. When specifying this input, `trivyignore-path` must be empty. |
 |`test-malware`| False | bool | Enable ClamAV malware test. Enabled by default. |
 
 **Workflow Secrets:**

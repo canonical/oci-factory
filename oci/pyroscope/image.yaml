@@ -1,17 +1,14 @@
 version: 2
 upload:
   - source: canonical/pyroscope-rock
-    commit: 7964e86d471ddbc74e4833a304e6158898877fa2
-    directory: '2.2'
+    commit: 1f4e8853175fa7d08d41afdb2bb067a81a60718e
+    directory: '2.5'
     release:
       2-26.04:
-        end-of-life: '2026-11-23T00:00:00Z'
+        end-of-life: '2027-03-04T00:00:00Z'
         risks:
           - edge
-      2.2-26.04:
-        end-of-life: '2026-11-23T00:00:00Z'
+      2.5-26.04:
+        end-of-life: '2027-03-04T00:00:00Z'
         risks:
           - edge
-    ignored-vulnerabilities:
-      - CVE-2026-56864  # no actual code paths are affected, checked via govulncheck
-      - CVE-2026-56865  # no actual code paths are affected, checked via govulncheck

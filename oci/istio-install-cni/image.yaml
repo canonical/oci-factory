@@ -1,14 +1,14 @@
 version: 2
 upload:
   - source: canonical/service-mesh
-    commit: ad99df5874fbaf14efbb3a3a958c448f0c6f3297
+    commit: 980d4be634b1656a7baccb59fe5de91bfc412f6f
     directory: rocks/istio-install-cni-rock/1.31
     release:
       1-26.04:
-        end-of-life: '2027-01-01T00:00:00Z'
+        end-of-life: '2027-02-22T00:00:00Z'
         risks:
           - stable
       1.31-26.04:
-        end-of-life: '2027-01-01T00:00:00Z'
+        end-of-life: '2027-02-22T00:00:00Z'
         risks:
           - stable
