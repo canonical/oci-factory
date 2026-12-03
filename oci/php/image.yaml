@@ -20,7 +20,7 @@ upload:
         risks:
           - stable
   - source: canonical/php-rock
-    commit: 881b4616938abfa83809b06771d66242c6648dde
+    commit: d724617fb3dfe078ebea7405d3706360ce96d7d0
     directory: .
     release:
       8.5-26.10:
