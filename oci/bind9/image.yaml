@@ -12,7 +12,7 @@ upload:
           - candidate
           - stable
   - source: canonical/bind9-rock
-    commit: 5ee3dbfe6f2da96c511d3a852cbf1b55b2e3b852
+    commit: c1776fee34c5be5c965f5cf8b5909180d2427019
     directory: .
     release:
       9.20-26.10:
