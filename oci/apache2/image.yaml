@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/apache2-rock
-    commit: 743b8ce0f9a3eeecc04df92b1c95fb10e651f3c5
+    commit: bcb1259d491fc0483287d814fe439ad1ae070e7d
     directory: .
     release:
       2.4-26.10:
