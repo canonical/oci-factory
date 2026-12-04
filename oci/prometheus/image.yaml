@@ -1,17 +1,14 @@
 version: 2
 upload:
   - source: canonical/prometheus-rock
-    commit: 3d8118ca441a065cf217f5c867444afc74e89f08
-    directory: '3.14'
+    commit: 91e264ba41f0538178895f173b3782699aa8ecc9
+    directory: '3.16'
     release:
       3-26.04:
-        end-of-life: '2026-12-03T00:00:00Z'
+        end-of-life: '2027-03-02T00:00:00Z'
         risks:
           - stable
-      3.14-26.04:
-        end-of-life: '2026-12-03T00:00:00Z'
+      3.16-26.04:
+        end-of-life: '2027-03-02T00:00:00Z'
         risks:
           - stable
-    ignored-vulnerabilities:
-      - CVE-2026-56854
-      - CVE-2026-84304
