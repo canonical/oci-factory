@@ -45,7 +45,7 @@ config:
     description: "File containing `postgres` user password. File owner and group must be `584792`. File mode (permissions) must be `400`. Example generation: `tr -dc 'A-Za-z0-9' < /dev/urandom \\| head -c 24 \\| tee postgres_password.txt`"
   '`-v <path>:/etc/postgresql/postgresql.conf`':
     type: mount
-    description: PostgreSQL [configuration file](https://www.postgresql.org/docs/current/config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE)
+    description: PostgreSQL [configuration file](https://www.postgresql.org/docs/current/config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE). Must also set `--args postgres -c config_file=/etc/postgresql/postgresql.conf` to use.
   '`-p <port>:5432`':
     type: port
     description: Expose the container's port `5432` on the host's `<port>`.
