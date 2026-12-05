@@ -1,13 +1,13 @@
 {
     "latest": {
         "candidate": {
-            "target": "3649"
+            "target": "3652"
         },
         "beta": {
-            "target": "3649"
+            "target": "3652"
         },
         "edge": {
-            "target": "3649"
+            "target": "3652"
         },
         "end-of-life": "2030-05-01T00:00:00Z"
     },
@@ -25,44 +25,44 @@
     },
     "test": {
         "beta": {
-            "target": "3648"
+            "target": "3651"
         },
         "edge": {
-            "target": "3648"
+            "target": "3651"
         },
         "end-of-life": "2030-05-01T00:00:00Z"
     },
     "1.1-22.04": {
         "end-of-life": "2030-05-01T00:00:00Z",
         "candidate": {
-            "target": "3648"
+            "target": "3651"
         },
         "beta": {
-            "target": "3648"
+            "target": "3651"
         },
         "edge": {
-            "target": "3648"
+            "target": "3651"
         }
     },
     "1-22.04": {
         "end-of-life": "2030-05-01T00:00:00Z",
         "candidate": {
-            "target": "3648"
+            "target": "3651"
         },
         "beta": {
-            "target": "3648"
+            "target": "3651"
         },
         "edge": {
-            "target": "3648"
+            "target": "3651"
         }
     },
     "1.2-22.04": {
         "end-of-life": "2030-05-01T00:00:00Z",
         "beta": {
-            "target": "3649"
+            "target": "3652"
         },
         "edge": {
-            "target": "3649"
+            "target": "3652"
         }
     },
     "1.0.0-22.04": {},
@@ -105,7 +105,7 @@
     "devel": {
         "end-of-life": "2030-05-01T00:00:00Z",
         "edge": {
-            "target": "3647"
+            "target": "3650"
         }
     }
 }
