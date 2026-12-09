@@ -1,14 +1,14 @@
 version: 2
 upload:
   - source: canonical/nginx-prometheus-exporter-rock
-    commit: 617e925a01c601f9740a1ef4d6b1765f02214300
-    directory: 1.5.1
+    commit: cc81aa7fcb90878cebe17c5075f97a109f8d2288
+    directory: '1.5'
     release:
       1-26.04:
-        end-of-life: '2026-08-11T00:00:00Z'
+        end-of-life: '2027-03-10T00:00:00Z'
         risks:
           - stable
       1.5-26.04:
-        end-of-life: '2031-05-01T00:00:00Z'
+        end-of-life: '2027-03-10T00:00:00Z'
         risks:
           - stable
