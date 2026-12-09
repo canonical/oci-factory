@@ -10,7 +10,7 @@ upload:
         risks:
           - stable
   - source: canonical/curl-rock
-    commit: b446892eb46dbe0f1c7f9468a2672206d0f8af71
+    commit: f2d7ce43e311b3429f1a19d3810cf53d375dffc2
     directory: .
     release:
       8.20-26.10:
