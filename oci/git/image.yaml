@@ -10,7 +10,7 @@ upload:
         risks:
           - edge
   - source: canonical/git-rock
-    commit: b4086f8420484885e90e97d0e8f61320fd693159
+    commit: a29e5f5eda9a2b33e1a5c9005110be9d4fd9eb20
     directory: .
     release:
       2.55-26.10:
