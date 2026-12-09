@@ -35,7 +35,7 @@ upload:
           - beta
           - edge
   - source: canonical/python-rock
-    commit: e66243227c9ce917ebeba4ab051277eacd7f8629
+    commit: 66f9269bc6653c7ec24a58aafebc863cfd35c238
     directory: .
     release:
       3.14-26.10:
