@@ -89,7 +89,7 @@ upload:
       - CVE-2026-97031  # Needs evaluation. CVSS: 7.5 (High), Ubuntu priority: Medium. https://ubuntu.com/security/CVE-2026-97031
       - CVE-2026-111943  # Needs evaluation. CVSS: 6.8 (Medium), Ubuntu priority: Medium. https://ubuntu.com/security/CVE-2026-111943
   - source: canonical/golang-rock
-    commit: 33b6e87dda55ed43fdeaa2a8d63d9b5ff7cdf378
+    commit: d73cc7a8ca2868303843321800efca253446cb9c
     directory: .
     release:
       1.27-26.10:
