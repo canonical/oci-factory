@@ -33,7 +33,7 @@ upload:
         risks:
           - edge
   - source: canonical/rabbitmq-rock
-    commit: 0886fc7a01fefa463ff4311423dde91c2ad4a9ad
+    commit: 7adbc0966a8b65f363ea830374c7afc95e7c187e
     directory: .
     release:
       4.3-26.10:
