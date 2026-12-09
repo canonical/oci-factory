@@ -2,16 +2,16 @@
     "21-24.04": {
         "end-of-life": "2029-05-31T00:00:00Z",
         "stable": {
-            "target": "267"
+            "target": "269"
         },
         "candidate": {
-            "target": "267"
+            "target": "269"
         },
         "beta": {
-            "target": "267"
+            "target": "269"
         },
         "edge": {
-            "target": "267"
+            "target": "269"
         }
     },
     "17-24.04": {
@@ -32,16 +32,16 @@
     "25-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "268"
+            "target": "270"
         },
         "stable": {
-            "target": "268"
+            "target": "270"
         },
         "candidate": {
-            "target": "268"
+            "target": "270"
         },
         "beta": {
-            "target": "268"
+            "target": "270"
         }
     }
 }
