@@ -9,7 +9,7 @@ upload:
         risks:
           - stable
   - source: canonical/dotnet-aspnet-rock
-    commit: ff2e764a68bf33b0707121b83fc8027e6926267a
+    commit: 8a76fd8f72faececbf72841441b1374961c31ec7
     directory: .
     release:
       10.0-26.10:
