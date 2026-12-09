@@ -19,7 +19,7 @@ upload:
         risks:
           - stable
   - source: canonical/rust-rock
-    commit: ab09b08ac4d9753ef6995413fcc0b97acdce9873
+    commit: 93d0fa5d52cbc65fd2ffbb266405de75e90225a7
     directory: .
     release:
       1.97-26.10:
