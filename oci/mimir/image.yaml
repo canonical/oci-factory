@@ -1,14 +1,14 @@
 version: 2
 upload:
   - source: canonical/mimir-rock
-    commit: 394a5faa360e89b9271dbd43ea8897cc6bde60c0
-    directory: '2.17'
+    commit: 43a30b9244f1ccf184a1ab1025fe47e5eb6c227c
+    directory: '3.1'
     release:
-      2-26.04:
-        end-of-life: '2027-02-22T00:00:00Z'
+      3-26.04:
+        end-of-life: '2027-03-08T00:00:00Z'
         risks:
           - stable
-      2.17-26.04:
-        end-of-life: '2027-02-22T00:00:00Z'
+      3.1-26.04:
+        end-of-life: '2027-03-08T00:00:00Z'
         risks:
           - stable
