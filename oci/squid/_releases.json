@@ -2,22 +2,22 @@
     "7.2-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "7.2-26.04_beta"
+            "target": "83"
         },
         "stable": {
-            "target": "81"
+            "target": "83"
         },
         "candidate": {
-            "target": "7.2-26.04_stable"
+            "target": "83"
         },
         "beta": {
-            "target": "7.2-26.04_candidate"
+            "target": "83"
         }
     },
     "7.7-26.10": {
         "end-of-life": "2027-07-15T00:00:00Z",
         "edge": {
-            "target": "82"
+            "target": "84"
         }
     }
 }
