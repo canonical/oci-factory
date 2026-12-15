@@ -1,0 +1,82 @@
+version: 2
+upload:
+  
+  - source: canonical/jwt-rock
+    commit: ba10cfb6c26a1246ab08445b224f09f585c5ca86
+    directory: .
+    pro:
+      services:
+        - esm-apps
+        - esm-infra
+    ignored-vulnerabilities:
+      - CVE-2025-68121  # Incorrect certificate validation during TLS session resumption; Go standard library 1.25.0; Severity: Critical
+      - CVE-2025-61726  # Memory exhaustion in net/url query parameter parsing; Go standard library 1.25.0; Severity: High
+      - CVE-2025-61729  # Denial of Service via excessive resource consumption in crypto/x509; Go standard library 1.25.0; Severity: High
+      - CVE-2026-111943  # Man-in-the-middle attacks via untrusted intermediate certificates; Go standard library 1.25.0; Severity: High
+      - CVE-2026-25679  # Incorrect parsing of IPv6 host literals; Go standard library 1.25.0; Severity: High
+      - CVE-2026-27145  # Denial of Service via excessive processing of DNS SAN entries; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32280  # Denial of Service in certificate chain building; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32281  # Denial of Service via inefficient certificate chain validation; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32283  # Denial of Service via multiple TLS 1.3 key update messages; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33811  # Denial of Service via long CNAME response; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33814  # Denial of Service via malformed HTTP/2 SETTINGS frame; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33818  # Denial of Service via excessive recursion in encoding/asn1; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39820  # Denial of Service via crafted email inputs; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39821  # Privilege escalation via incorrect Punycode label processing; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39822  # Symlink following vulnerability in os.Root; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39836  # Denial of Service via NUL byte in Dial and LookupPort; Go standard library 1.25.0; Severity: High
+      - CVE-2026-42499  # Denial of Service via pathological email address parsing; Go standard library 1.25.0; Severity: High
+      - CVE-2026-42504  # Denial of Service via maliciously crafted MIME header; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56853  # Denial of Service via unencrypted HTTP/2 connections; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56858  # Cross-Site Scripting via pathological html/template input; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56859  # Denial of Service via XML decoding recursion depth; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56860  # Denial of Service via quadratic complexity in net/url path resolution; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56862  # Denial of Service via indefinite TLS KeyUpdate messages; Go standard library 1.25.0; Severity: High
+      - CVE-2026-78667  # Denial of Service via crafted HTTP Range headers; Go standard library 1.25.0; Severity: High
+      - CVE-2026-78669  # Denial of Service via excessive HTTP/2 SETTINGS frames; Go standard library 1.25.0; Severity: High
+      - CVE-2026-97031  # Denial of Service via multiple ECH outer extension references; Go standard library 1.25.0; Severity: High
+    release:
+      5.0-26.04:
+        end-of-life: "2036-04-23T00:00:00Z"
+        risks:
+          - edge
+
+  - source: canonical/jwt-rock
+    commit: ae3f2c6533816815daee5d67481b7f4fd4e92a80
+    directory: .
+    pro:
+      services:
+        - esm-apps
+        - esm-infra
+    ignored-vulnerabilities:
+      - CVE-2025-68121  # Incorrect certificate validation during TLS session resumption; Go standard library 1.25.0; Severity: Critical
+      - CVE-2025-61726  # Memory exhaustion in net/url query parameter parsing; Go standard library 1.25.0; Severity: High
+      - CVE-2025-61729  # Denial of Service via excessive resource consumption in crypto/x509; Go standard library 1.25.0; Severity: High
+      - CVE-2026-111943  # Man-in-the-middle attacks via untrusted intermediate certificates; Go standard library 1.25.0; Severity: High
+      - CVE-2026-25679  # Incorrect parsing of IPv6 host literals; Go standard library 1.25.0; Severity: High
+      - CVE-2026-27145  # Denial of Service via excessive processing of DNS SAN entries; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32280  # Denial of Service in certificate chain building; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32281  # Denial of Service via inefficient certificate chain validation; Go standard library 1.25.0; Severity: High
+      - CVE-2026-32283  # Denial of Service via multiple TLS 1.3 key update messages; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33811  # Denial of Service via long CNAME response; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33814  # Denial of Service via malformed HTTP/2 SETTINGS frame; Go standard library 1.25.0; Severity: High
+      - CVE-2026-33818  # Denial of Service via excessive recursion in encoding/asn1; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39820  # Denial of Service via crafted email inputs; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39821  # Privilege escalation via incorrect Punycode label processing; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39822  # Symlink following vulnerability in os.Root; Go standard library 1.25.0; Severity: High
+      - CVE-2026-39836  # Denial of Service via NUL byte in Dial and LookupPort; Go standard library 1.25.0; Severity: High
+      - CVE-2026-42499  # Denial of Service via pathological email address parsing; Go standard library 1.25.0; Severity: High
+      - CVE-2026-42504  # Denial of Service via maliciously crafted MIME header; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56853  # Denial of Service via unencrypted HTTP/2 connections; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56858  # Cross-Site Scripting via pathological html/template input; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56859  # Denial of Service via XML decoding recursion depth; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56860  # Denial of Service via quadratic complexity in net/url path resolution; Go standard library 1.25.0; Severity: High
+      - CVE-2026-56862  # Denial of Service via indefinite TLS KeyUpdate messages; Go standard library 1.25.0; Severity: High
+      - CVE-2026-78667  # Denial of Service via crafted HTTP Range headers; Go standard library 1.25.0; Severity: High
+      - CVE-2026-78669  # Denial of Service via excessive HTTP/2 SETTINGS frames; Go standard library 1.25.0; Severity: High
+      - CVE-2026-97031  # Denial of Service via multiple ECH outer extension references; Go standard library 1.25.0; Severity: High
+    release:
+      5.0-26.10:
+        end-of-life: "2027-07-15T00:00:00Z"
+        risks:
+          - edge
