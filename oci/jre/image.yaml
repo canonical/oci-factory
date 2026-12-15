@@ -2,7 +2,7 @@ version: 1
 
 upload:
   - source: canonical/jre-rock
-    commit: 0b5f551eb7d5f4ac2c3fb4846d2637dea2593e43
+    commit: e3f3d5819ca6c1a80bb90f3bc5718cb6f803edac
     directory: jre/21-jre-24.04
     release:
       21-24.04:
@@ -13,7 +13,7 @@ upload:
           - beta
           - edge
   - source: canonical/jre-rock
-    commit: 0b5f551eb7d5f4ac2c3fb4846d2637dea2593e43
+    commit: e3f3d5819ca6c1a80bb90f3bc5718cb6f803edac
     directory: jre/11-jre-24.04
     release:
       11-24.04:
@@ -24,7 +24,7 @@ upload:
           - beta
           - edge
   - source: canonical/jre-rock
-    commit: 0b5f551eb7d5f4ac2c3fb4846d2637dea2593e43
+    commit: e3f3d5819ca6c1a80bb90f3bc5718cb6f803edac
     directory: jre/17-jre-24.04
     release:
       17-24.04:
@@ -35,7 +35,7 @@ upload:
           - beta
           - edge
   - source: canonical/jre-rock
-    commit: 0b5f551eb7d5f4ac2c3fb4846d2637dea2593e43
+    commit: e3f3d5819ca6c1a80bb90f3bc5718cb6f803edac
     directory: jre/25-jre-26.04
     release:
       25-26.04:
