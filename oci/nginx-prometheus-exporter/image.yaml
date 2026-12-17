@@ -13,4 +13,5 @@ upload:
         risks:
           - stable
     ignored-vulnerabilities:
-      - CVE-2026-136270  # libc6 (deb): temporarily accepted pending an Ubuntu 26.04 base image refresh | Ubuntu tracker: https://ubuntu.com/security/CVE-2026-136270
+      - CVE-2026-97044  # golang.org/x/net (Go): not affected, vulnerable x/net/idna symbols are not imported (govulncheck with Go 1.26.12); upstream v1.5.4 pins v0.62.0, fixed in v0.64.0 | advisory: https://pkg.go.dev/vuln/GO-2026-7051
+      - CVE-2026-97047  # golang.org/x/net (Go): not affected, vulnerable x/net/http2 symbols are not imported (govulncheck with Go 1.26.12); upstream v1.5.4 pins v0.62.0, fixed in v0.64.0 | advisory: https://pkg.go.dev/vuln/GO-2026-7052
