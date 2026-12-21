@@ -2,10 +2,10 @@
     "1.2-22.04": {
         "end-of-life": "2030-05-01T00:00:00Z",
         "beta": {
-            "target": "3675"
+            "target": "3679"
         },
         "edge": {
-            "target": "3675"
+            "target": "3679"
         },
         "services": [
             "esm-apps",
