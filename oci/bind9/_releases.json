@@ -2,22 +2,22 @@
     "9.20-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "122"
+            "target": "124"
         },
         "beta": {
-            "target": "122"
+            "target": "124"
         },
         "candidate": {
-            "target": "122"
+            "target": "124"
         },
         "stable": {
-            "target": "122"
+            "target": "124"
         }
     },
     "9.20-26.10": {
         "end-of-life": "2027-07-15T00:00:00Z",
         "edge": {
-            "target": "123"
+            "target": "125"
         }
     }
 }
