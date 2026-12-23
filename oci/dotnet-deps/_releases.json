@@ -17,22 +17,22 @@
     "10.0-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "127"
+            "target": "129"
         },
         "stable": {
-            "target": "127"
+            "target": "129"
         },
         "candidate": {
-            "target": "127"
+            "target": "129"
         },
         "beta": {
-            "target": "127"
+            "target": "129"
         }
     },
     "10.0-26.10": {
         "end-of-life": "2027-07-15T00:00:00Z",
         "edge": {
-            "target": "128"
+            "target": "130"
         }
     }
 }
