@@ -17,37 +17,37 @@
     "3.2-24.04": {
         "end-of-life": "2029-05-31T00:00:00Z",
         "edge": {
-            "target": "67"
+            "target": "70"
         },
         "stable": {
-            "target": "67"
+            "target": "70"
         },
         "candidate": {
-            "target": "67"
+            "target": "70"
         },
         "beta": {
-            "target": "67"
+            "target": "70"
         }
     },
     "3.3-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "68"
+            "target": "71"
         },
         "stable": {
-            "target": "68"
+            "target": "71"
         },
         "candidate": {
-            "target": "68"
+            "target": "71"
         },
         "beta": {
-            "target": "68"
+            "target": "71"
         }
     },
     "3.3-26.10": {
         "end-of-life": "2027-07-15T00:00:00Z",
         "edge": {
-            "target": "69"
+            "target": "72"
         }
     }
 }
