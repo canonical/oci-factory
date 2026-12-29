@@ -2,61 +2,61 @@
     "21-24.04": {
         "end-of-life": "2029-05-31T00:00:00Z",
         "stable": {
-            "target": "513"
+            "target": "517"
         },
         "candidate": {
-            "target": "513"
+            "target": "517"
         },
         "beta": {
-            "target": "513"
+            "target": "517"
         },
         "edge": {
-            "target": "513"
+            "target": "517"
         }
     },
     "11-24.04": {
         "end-of-life": "2029-05-31T00:00:00Z",
         "stable": {
-            "target": "514"
+            "target": "518"
         },
         "candidate": {
-            "target": "514"
+            "target": "518"
         },
         "beta": {
-            "target": "514"
+            "target": "518"
         },
         "edge": {
-            "target": "514"
+            "target": "518"
         }
     },
     "17-24.04": {
         "end-of-life": "2029-05-31T00:00:00Z",
         "stable": {
-            "target": "515"
+            "target": "519"
         },
         "candidate": {
-            "target": "515"
+            "target": "519"
         },
         "beta": {
-            "target": "515"
+            "target": "519"
         },
         "edge": {
-            "target": "515"
+            "target": "519"
         }
     },
     "25-26.04": {
         "end-of-life": "2031-05-29T00:00:00Z",
         "edge": {
-            "target": "516"
+            "target": "520"
         },
         "stable": {
-            "target": "516"
+            "target": "520"
         },
         "candidate": {
-            "target": "516"
+            "target": "520"
         },
         "beta": {
-            "target": "516"
+            "target": "520"
         }
     }
 }
