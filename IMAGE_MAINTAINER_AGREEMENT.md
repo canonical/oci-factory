@@ -160,7 +160,7 @@ and stating:
         plugin: make
         source: https://github.com/canonical/rocks-security-manifest
         source-type: git
-        source-branch: main
+        source-tag: v0
         override-prime: gen_manifest
     ```
 
